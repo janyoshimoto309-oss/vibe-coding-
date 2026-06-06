@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>张佳祝你新年快乐</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
+
+  <div class="bg-layer" aria-hidden="true">
+    <div class="bg-glow"></div>
+    <div class="bg-fan bg-fan-left"></div>
+    <div class="bg-fan bg-fan-right"></div>
+    <div class="bg-plum"></div>
+  </div>
+
+  <div class="confetti" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span>
+  </div>
+
+  <div class="lantern lantern-left" aria-hidden="true"></div>
+  <div class="lantern lantern-right" aria-hidden="true"></div>
+
+  <div class="fu-watermark" aria-hidden="true">福</div>
+
+  <!-- 首页 -->
+  <div id="screen-home" class="screen active">
+    <main class="home-content">
+      <p class="tagline">福马迎春 · 新年新气象</p>
+      <h1 class="main-title">张佳祝你新年快乐</h1>
+      <p class="subtitle">请输入你的名字，领取专属新年祝福</p>
+      <form id="name-form" class="name-form" novalidate>
+        <label for="name-input" class="visually-hidden">你的名字</label>
+        <input
+          type="text"
+          id="name-input"
+          name="name"
+          placeholder="请输入你的名字"
+          maxlength="20"
+          autocomplete="name"
+        >
+        <p id="error-msg" class="error-msg" role="alert" hidden></p>
+        <button type="submit" id="submit-btn" class="submit-btn">开启祝福</button>
+      </form>
+    </main>
+  </div>
+
+  <!-- 祝福页 -->
+  <div id="screen-blessings" class="screen" aria-hidden="true">
+    <main class="blessings-content">
+      <h2 id="greeting-title" class="greeting-title"></h2>
+      <div id="blessing-list" class="blessing-list"></div>
+      <button type="button" id="btn-replay" class="replay-btn">再看一遍</button>
+    </main>
+  </div>
+
+  <script src="fireworks.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
